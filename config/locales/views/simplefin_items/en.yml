@@ -17,6 +17,23 @@ en:
         unexpected: An unexpected error occurred. Please try again.
     destroy:
       success: SimpleFIN connection will be removed
+    history_start:
+      title: History start
+      description: Where should the history of this connection's accounts begin? SimpleFIN sends only a few months of transactions.
+      choices:
+        two_years_back:
+          label: Two years back (default)
+          description: Fills the time before the first imported transaction with the balance the account was linked with. Keeps the net worth chart smooth.
+        first_transaction:
+          label: First imported transaction
+          description: Shows only what SimpleFIN actually sent. The net worth chart steps up on the day each account's data begins.
+      apply_to_existing:
+        label: Also apply to this connection's existing accounts
+        description: Otherwise only accounts set up from now on follow this choice. Applying removes (or for two years back, restores) the opening balance of accounts already here. One you changed is kept, but one you typed in when creating an account by hand and then linked here is removed too.
+      save: Save
+    update_history_start:
+      updated: History start saved. It applies to accounts set up from now on.
+      applied: History start saved and applied. Your accounts are being recalculated.
     update:
       success: SimpleFIN connection updated successfully! Your accounts are being reconnected.
       errors:
@@ -118,6 +135,7 @@ en:
       delete: Delete
       deletion_in_progress: "(deletion in progress...)"
       error: Error occurred while syncing data
+      history_start_menu: History start
       no_accounts_description: This connection doesn't have any synchronized accounts yet.
       no_accounts_title: No accounts found
       requires_update: Reconnect

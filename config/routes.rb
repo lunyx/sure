@@ -969,6 +969,8 @@ Rails.application.routes.draw do
       get :setup_accounts
       post :complete_account_setup
       post :dismiss_replacement_suggestion
+      get :history_start
+      patch :update_history_start
     end
   end
 

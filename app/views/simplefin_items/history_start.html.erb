@@ -1,0 +1,35 @@
+<%= render DS::Dialog.new do |dialog| %>
+  <% dialog.with_header(title: t(".title")) %>
+
+  <% dialog.with_body do %>
+    <%= styled_form_with model: @simplefin_item,
+                         url: update_history_start_simplefin_item_path(@simplefin_item),
+                         method: :patch,
+                         data: { turbo_frame: "_top" },
+                         class: "space-y-4" do |form| %>
+      <p class="text-sm text-secondary"><%= t(".description") %></p>
+
+      <div class="space-y-2">
+        <% SimplefinItem.history_starts.each_key do |choice| %>
+          <label class="flex items-start gap-3 p-3 rounded-lg border border-secondary hover:border-primary cursor-pointer">
+            <%= form.radio_button :history_start, choice, class: "mt-1" %>
+            <span class="flex flex-col gap-1">
+              <span class="text-sm text-primary font-medium"><%= t(".choices.#{choice}.label") %></span>
+              <span class="text-xs text-secondary"><%= t(".choices.#{choice}.description") %></span>
+            </span>
+          </label>
+        <% end %>
+      </div>
+
+      <label class="flex items-start gap-3 cursor-pointer">
+        <%= check_box_tag :apply_to_existing, "1", false, class: "mt-1" %>
+        <span class="flex flex-col gap-1">
+          <span class="text-sm text-primary"><%= t(".apply_to_existing.label") %></span>
+          <span class="text-xs text-secondary"><%= t(".apply_to_existing.description") %></span>
+        </span>
+      </label>
+
+      <%= render DS::Button.new(text: t(".save"), type: "submit", full_width: true) %>
+    <% end %>
+  <% end %>
+<% end %>

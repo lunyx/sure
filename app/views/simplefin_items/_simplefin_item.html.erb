@@ -165,6 +165,13 @@
 
             <%= render DS::Menu.new do |menu| %>
               <% sync_schedule_menu_item(menu, simplefin_item) %>
+              <% menu.with_item(
+                variant: "link",
+                text: t(".history_start_menu"),
+                icon: "history",
+                href: history_start_simplefin_item_path(simplefin_item),
+                frame: :modal
+              ) %>
               <% if unlinked_count.to_i > 0 %>
                 <% menu.with_item(
                   variant: "link",

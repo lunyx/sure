@@ -413,8 +413,14 @@ class Account < ApplicationRecord
         simplefin_account_id: simplefin_account.id
       }
 
-      # Skip initial sync - provider sync will handle balance creation with correct currency
-      create_and_sync(attributes, skip_initial_sync: true)
+      # Skip initial sync - provider sync will handle balance creation with correct currency.
+      # In one transaction with the connection's history start, so a failure there
+      # can't leave an account behind whose opening balance ignores it.
+      transaction do
+        account = create_and_sync(attributes, skip_initial_sync: true)
+        simplefin_account.simplefin_item.apply_history_start_to(account)
+        account
+      end
     end
 
     def create_from_enable_banking_account(enable_banking_account, account_type, subtype = nil)

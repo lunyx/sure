@@ -1,7 +1,7 @@
 class SimplefinItemsController < ApplicationController
   include SimplefinItems::MapsHelper
-  before_action :set_simplefin_item, only: [ :show, :edit, :update, :destroy, :sync, :balances, :setup_accounts, :complete_account_setup, :dismiss_replacement_suggestion ]
-  before_action :require_admin!, only: [ :new, :create, :select_existing_account, :link_existing_account, :edit, :update, :destroy, :sync, :balances, :setup_accounts, :complete_account_setup, :dismiss_replacement_suggestion ]
+  before_action :set_simplefin_item, only: [ :show, :edit, :update, :destroy, :sync, :balances, :setup_accounts, :complete_account_setup, :dismiss_replacement_suggestion, :history_start, :update_history_start ]
+  before_action :require_admin!, only: [ :new, :create, :select_existing_account, :link_existing_account, :edit, :update, :destroy, :sync, :balances, :setup_accounts, :complete_account_setup, :dismiss_replacement_suggestion, :history_start, :update_history_start ]
 
   def index
     @simplefin_items = Current.family.simplefin_items.active.ordered
@@ -9,6 +9,26 @@ class SimplefinItemsController < ApplicationController
   end
 
   def show
+  end
+
+  # Where the history of the accounts this connection created begins
+  # (SimplefinItem::HistoryStart), chosen from the connection's menu.
+  def history_start
+  end
+
+  def update_history_start
+    choice = params.dig(:simplefin_item, :history_start).to_s
+    return head :unprocessable_entity unless SimplefinItem.history_starts.key?(choice)
+
+    @simplefin_item.update!(history_start: choice)
+
+    # Existing accounts only when asked: see SimplefinItem::HistoryStart.
+    if params[:apply_to_existing] == "1"
+      @simplefin_item.apply_history_start!
+      redirect_to accounts_path, notice: t(".applied")
+    else
+      redirect_to accounts_path, notice: t(".updated")
+    end
   end
 
   def edit

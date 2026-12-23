@@ -1,6 +1,6 @@
 class SimplefinItem < ApplicationRecord
   include Syncable, Provided, Encryptable, DestroyableLater
-  include SimplefinItem::Unlinking
+  include SimplefinItem::Unlinking, SimplefinItem::HistoryStart
 
   enum :status, { good: "good", requires_update: "requires_update" }, default: :good
 
